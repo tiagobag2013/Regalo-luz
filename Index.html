@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un Regalo Especial Para Mi Noviecita Ninda</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FDF8F5',
+            blush: '#F6E2E0',
+            roseDust: '#D88C9A',
+            bordeaux: '#7A203A',
+            bordeauxDark: '#571326',
+            gold: '#D4AF37',
+            goldLight: '#F3E5AB',
+            kraft: '#D6B892',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados para texturas de papel, animaciones de rasgado y partículas */
+    body {
+      background: radial-gradient(circle at top, #FDF8F5 0%, #F7EAE6 60%, #EED8D3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Patrones sutiles para las 6 capas de papel de regalo */
+    .paper-layer-1 {
+      background-color: #8E2443;
+      background-image: radial-gradient(#D4AF37 1.25px, transparent 1.25px), radial-gradient(#D4AF37 1.25px, #8E2443 1.25px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .paper-layer-2 {
+      background-color: #D88C9A;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.16) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+    }
+
+    .paper-layer-3 {
+      background-color: #C9A376; /* Papel Kraft elegante */
+      background-image: radial-gradient(rgba(122, 32, 58, 0.18) 2px, transparent 2px);
+      background-size: 22px 22px;
+    }
+
+    .paper-layer-4 {
+      background-color: #A43855;
+      background-image: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(212, 175, 55, 0.22) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(212, 175, 55, 0.22) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(212, 175, 55, 0.22) 25%, #A43855 25%);
+      background-position: 12px 0, 12px 0, 0 0, 0 0;
+      background-size: 24px 24px;
+    }
+
+    .paper-layer-5 {
+      background-color: #E3A5AE;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.4) 20%, transparent 20%),
+        radial-gradient(circle, rgba(212,175,55,0.3) 15%, transparent 15%);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .paper-layer-6 {
+      background: linear-gradient(135deg, #6E1A32 0%, #9E2B4B 50%, #6E1A32 100%);
+      box-shadow: inset 0 0 30px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Cinta de raso con brillo */
+    .satin-ribbon-v {
+      background: linear-gradient(90deg, #B58E22 0%, #F4DF8D 35%, #D4AF37 50%, #F4DF8D 65%, #9E7916 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .satin-ribbon-h {
+      background: linear-gradient(180deg, #B58E22 0%, #F4DF8D 35%, #D4AF37 50%, #F4DF8D 65%, #9E7916 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Animación de vibración cuando se equivoca */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-1.2deg); }
+      40% { transform: translateX(8px) rotate(1.2deg); }
+      60% { transform: translateX(-6px) rotate(-0.8deg); }
+      80% { transform: translateX(6px) rotate(0.8deg); }
+    }
+
+    .animate-shake {
+      animation: gentleShake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Animación de rasgado de capa */
+    @keyframes tearLeft {
+      0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateX(-115%) rotate(-14deg) scale(0.92); opacity: 0; }
+    }
+
+    @keyframes tearRight {
+      0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateX(115%) rotate(14deg) scale(0.92); opacity: 0; }
+    }
+
+    .tear-left {
+      animation: tearLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tear-right {
+      animation: tearRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animación flotante suave para el moño */
+    @keyframes floatBow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-bow {
+      animation: floatBow 3s ease-in-out infinite;
+    }
+
+    /* Entrada suave de tarjeta final */
+    @keyframes popReveal {
+      0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-reveal {
+      animation: popReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans text-stone-800 antialiased selection:bg-roseDust selection:text-white flex flex-col justify-between">
+
+  <!-- Lienzo de partículas/confeti en primer plano -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Encabezado sutil y romántico -->
+  <header class="w-full pt-5 pb-2 px-4 text-center relative z-10">
+    <div class="max-w-xl mx-auto flex items-center justify-between">
+      <div class="w-10"></div> <!-- Espaciador para centrar título -->
+      <div>
+        <span class="inline-block text-xs uppercase tracking-[0.22em] text-bordeaux font-semibold bg-white/70 backdrop-blur-sm px-3 py-1 rounded-full border border-gold/40 shadow-sm">
+          Para alguien muy especial
+        </span>
+      </div>
+      <!-- Botón de sonido (Web Audio API) -->
+      <button id="sound-toggle" type="button" aria-label="Activar o desactivar sonido" title="Sonido"
+        class="w-10 h-10 rounded-full bg-white/80 hover:bg-white border border-gold/40 shadow-sm flex items-center justify-center text-bordeaux transition active:scale-95">
+        <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+        <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+        </svg>
+      </button>
+    </div>
+
+    <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-bordeaux mt-3 tracking-tight">
+      Un Regalo Especial Para Luz
+    </h1>
+    <p id="subtitle-text" class="text-sm sm:text-base text-stone-600 mt-1.5 max-w-md mx-auto">
+      Este regalo está envuelto en 6 capas mágicas. Responde cada pregunta para ir rompiendo el papel...
+    </p>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 py-4 sm:py-6 relative z-10">
+
+    <!-- Indicador de progreso de capas (Visible mientras no se haya abierto todo) -->
+    <div id="progress-container" class="w-full max-w-md mb-5">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-bordeaux mb-2 px-1">
+        <span id="layer-badge" class="bg-white/90 px-3 py-1 rounded-full shadow-sm border border-gold/40">
+          Capa 1 de 6
+        </span>
+        <span id="layers-left-text" class="text-stone-600">
+          6 envoltorios restantes
+        </span>
+      </div>
+      <!-- Barra de progreso segmentada en 6 capas -->
+      <div class="grid grid-cols-6 gap-1.5 bg-white/60 p-1.5 rounded-full border border-white shadow-inner">
+        <div id="step-dot-0" class="h-2 rounded-full bg-bordeaux transition-all duration-500"></div>
+        <div id="step-dot-1" class="h-2 rounded-full bg-stone-300/80 transition-all duration-500"></div>
+        <div id="step-dot-2" class="h-2 rounded-full bg-stone-300/80 transition-all duration-500"></div>
+        <div id="step-dot-3" class="h-2 rounded-full bg-stone-300/80 transition-all duration-500"></div>
+        <div id="step-dot-4" class="h-2 rounded-full bg-stone-300/80 transition-all duration-500"></div>
+        <div id="step-dot-5" class="h-2 rounded-full bg-stone-300/80 transition-all duration-500"></div>
+      </div>
+    </div>
+
+    <!-- CAJA DE REGALO INTERACTIVA -->
+    <div id="gift-stage" class="w-full max-w-md relative">
+
+      <!-- Decoración superior: Moño de raso dorado -->
+      <div id="gift-bow" class="relative z-30 flex justify-center -mb-6 pointer-events-none animate-bow">
+        <svg width="150" height="72" viewBox="0 0 150 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+          <defs>
+            <linearGradient id="goldRibbonGrad" x1="0" y1="0" x2="150" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B88E1E"/>
+              <stop offset="30%" stop-color="#F7E396"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="75%" stop-color="#F5DF8B"/>
+              <stop offset="100%" stop-color="#9A7414"/>
+            </linearGradient>
+            <linearGradient id="goldShadowGrad" x1="75" y1="20" x2="75" y2="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#9E7714"/>
+              <stop offset="100%" stop-color="#E5C558"/>
+            </linearGradient>
+          </defs>
+          <!-- Lazos inferiores colgantes -->
+          <path d="M68 42 L42 68 L54 65 L58 71 L74 46 Z" fill="url(#goldShadowGrad)"/>
+          <path d="M82 42 L108 68 L96 65 L92 71 L76 46 Z" fill="url(#goldShadowGrad)"/>
+          <!-- Oreja izquierda del moño -->
+          <path d="M72 38 C52 10, 14 14, 18 36 C22 54, 54 48, 72 41 Z" fill="url(#goldRibbonGrad)" stroke="#9A7414" stroke-width="1"/>
+          <path d="M68 38 C52 22, 30 24, 32 35 C34 44, 52 42, 68 39 Z" fill="#8C670E" opacity="0.35"/>
+          <!-- Oreja derecha del moño -->
+          <path d="M78 38 C98 10, 136 14, 132 36 C128 54, 96 48, 78 41 Z" fill="url(#goldRibbonGrad)" stroke="#9A7414" stroke-width="1"/>
+          <path d="M82 38 C98 22, 120 24, 118 35 C116 44, 98 42, 82 39 Z" fill="#8C670E" opacity="0.35"/>
+          <!-- Nudo central -->
+          <rect x="65" y="29" width="20" height="20" rx="6" fill="url(#goldRibbonGrad)" stroke="#9A7414" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <!-- Cuerpo de la Caja de Regalo -->
+      <div id="gift-box" class="relative rounded-3xl shadow-2xl overflow-hidden border-2 border-gold/50 transition-all duration-300 bg-white">
+
+        <!-- Capa de papel actual (fondo + cintas) -->
+        <div id="current-paper-bg" class="paper-layer-1 transition-colors duration-500 p-5 sm:p-7 pt-10 sm:pt-11 relative">
+
+          <!-- Cintas cruzadas decorativas detrás de la tarjeta de pregunta -->
+          <div class="satin-ribbon-v absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-9 sm:w-11 pointer-events-none opacity-95"></div>
+          <div class="satin-ribbon-h absolute left-0 right-0 top-1/2 -translate-y-1/2 h-9 sm:h-11 pointer-events-none opacity-95"></div>
+
+          <!-- Overlay animado de rasgado (aparece brevemente al acertar) -->
+          <div id="tear-animation-layer" class="hidden absolute inset-0 z-30 pointer-events-none flex">
+            <div id="tear-half-left" class="w-1/2 h-full paper-layer-1 border-r-2 border-dashed border-white/80 shadow-xl"></div>
+            <div id="tear-half-right" class="w-1/2 h-full paper-layer-1 border-l-2 border-dashed border-white/80 shadow-xl"></div>
+          </div>
+
+          <!-- Etiqueta / Tarjeta de Pregunta sobre la caja -->
+          <div class="relative z-20 bg-cream/95 backdrop-blur-md rounded-2xl p-5 sm:p-6 shadow-xl border border-gold/50">
+
+            <!-- Detalle superior de etiqueta de regalo (ojal dorado) -->
+            <div class="flex items-center justify-between mb-3">
+              <span id="tag-layer-name" class="text-[11px] font-bold uppercase tracking-widest text-roseDust">
+                Envoltorio #1 • Terciopelo Bordó
+              </span>
+              <span class="w-3.5 h-3.5 rounded-full bg-cream border-2 border-gold shadow-inner inline-block"></span>
+            </div>
+
+            <!-- Pregunta actual -->
+            <h2 id="question-text" class="font-serif text-xl sm:text-2xl font-bold text-bordeaux leading-snug mb-4">
+              ¿Cuál es tu nombre completo y apellido?
+            </h2>
+
+            <!-- Formulario de respuesta -->
+            <form id="answer-form" class="space-y-3.5" autocomplete="off">
+              <div>
+                <label for="answer-input" class="sr-only">Tu respuesta</label>
+                <input
+                  id="answer-input"
+                  type="text"
+                  placeholder="Escribe tu respuesta aquí..."
+                  class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-blush focus:border-bordeaux focus:ring-4 focus:ring-roseDust/20 outline-none text-stone-800 font-medium text-base transition placeholder:text-stone-400"
+                  required
+                />
+              </div>
+
+              <!-- Mensaje de retroalimentación (error, pista o acierto) -->
+              <div id="feedback-box" class="hidden rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all"></div>
+
+              <button
+                type="submit"
+                id="unwrap-btn"
+                class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-bordeaux to-bordeauxDark hover:from-bordeauxDark hover:to-bordeaux text-white font-semibold text-base shadow-lg shadow-bordeaux/25 hover:shadow-xl active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Romper esta capa</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-goldLight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                </svg>
+              </button>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TARJETA FINAL DE REVELACIÓN DEL REGALO (Oculta hasta completar las 6 capas) -->
+    <div id="final-reveal-card" class="hidden w-full max-w-md animate-reveal">
+      <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-gold text-center relative overflow-hidden">
+        <!-- Brillo decorativo superior -->
+        <div class="absolute -top-16 -right-16 w-40 h-40 bg-gold/20 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-16 w-40 h-40 bg-roseDust/25 rounded-full blur-2xl pointer-events-none"></div>
+
+        <!-- Ícono de corazón / regalo abierto -->
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-blush to-cream border border-gold/50 flex items-center justify-center shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-bordeaux" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+          </svg>
+        </div>
+
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold bg-bordeaux px-3.5 py-1 rounded-full mb-3">
+          ¡Desenvolviste todas las capas!
+        </span>
+
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-bordeaux mb-2">
+          ¡Feliz Regalo, Amor!
+        </h2>
+
+        <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-6">
+          Sabías cada respuesta perfectamente. Acá tenés el video que preparé con mucho cariño para vos:
+        </p>
+
+        <!-- Botón principal grande para abrir el video en Google Drive -->
+        <a
+          id="gift-video-link"
+          href="https://drive.google.com/file/d/1TqhBr7wnPd7Wdk6dU3iEW5hL_jqfZVNA/view?usp=drivesdk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-bordeaux via-[#9B2948] to-bordeauxDark hover:brightness-110 text-white font-bold text-base sm:text-lg shadow-xl shadow-bordeaux/30 transition-all transform hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-3 mb-4"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-goldLight shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
+          </svg>
+          <span>Ver Mi Regalo (Video)</span>
+        </a>
+
+        <!-- Caja con enlace copiable por si el navegador integrado bloquea popups -->
+        <div class="bg-cream rounded-xl p-3 border border-blush text-left">
+          <p class="text-[11px] font-semibold text-stone-500 uppercase tracking-wider mb-1.5">
+            O copia el enlace directamente:
+          </p>
+          <div class="flex items-center gap-2">
+            <input
+              id="copy-link-input"
+              type="text"
+              readonly
+              value="https://drive.google.com/file/d/1VDaR-h4Szm7UpdmVnHr1romUg36faY-p/view?usp=drivesdk"
+              class="w-full text-xs bg-white px-2.5 py-2 rounded-lg border border-stone-200 text-stone-600 select-all outline-none"
+            />
+            <button
+              id="copy-link-btn"
+              type="button"
+              class="shrink-0 px-3 py-2 rounded-lg bg-blush hover:bg-roseDust hover:text-white text-bordeaux text-xs font-semibold transition active:scale-95 cursor-pointer"
+            >
+              Copiar
+            </button>
+          </div>
+          <p id="copy-status" class="text-xs text-emerald-700 font-medium mt-1.5 hidden">
+            ¡Enlace copiado al portapapeles!
+          </p>
+        </div>
+
+        <!-- Botón opcional para volver a envolver -->
+        <button
+          id="restart-btn"
+          type="button"
+          class="mt-5 text-xs text-stone-400 hover:text-bordeaux underline underline-offset-4 transition cursor-pointer"
+        >
+          Volver a envolver el regalo
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Pie de página discreto -->
+  <footer class="w-full py-4 px-4 text-center text-xs text-stone-500 relative z-10">
+    Hecho con amor especialmente para ti ❤️
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE LAS 6 CAPAS Y PREGUNTAS
+    // =========================================================================
+    const LAYERS = [
+      {
+        layerNumber: 1,
+        paperClass: 'paper-layer-1',
+        tagTitle: 'Envoltorio #1 • Terciopelo Bordó',
+        question: '¿Cuál es tu nombre completo y apellido?',
+        placeholder: 'Ej: Nombre SegundoNombre TercerNombre Apellido',
+        hint: 'Pista: Son tus tres nombres seguidos de tu apellido (L... Y... M... G...).',
+        validate: (raw) => {
+          const clean = normalizeText(raw);
+          if (!clean) return false;
+          // Verificar coincidencia exacta normalizada o que contenga los 4 elementos en orden
+          if (clean === 'luz yanella melina gallardo') return true;
+          const parts = clean.split(' ').filter(Boolean);
+          const expected = ['luz', 'yanella', 'melina', 'gallardo'];
+          if (parts.length === 4 && expected.every((val, idx) => parts[idx] === val)) {
+            return true;
+          }
+          // También aceptar si incluyó los 4 tokens aunque haya puesto algún conector o cambio menor
+          return expected.every(token => parts.includes(token)) && parts.length <= 5;
+        }
+      },
+      {
+        layerNumber: 2,
+        paperClass: 'paper-layer-2',
+        tagTitle: 'Envoltorio #2 • Seda Rosa Empolvado',
+        question: '¿Cuál es tu fecha de nacimiento?',
+        placeholder: 'Ej: DD/MM/AAAA',
+        hint: 'Pista: Naciste un 6 de julio... ¡recuerda el año!',
+        validate: (raw) => validateFlexibleDate(raw, 6, 7, 2004)
+      },
+      {
+        layerNumber: 3,
+        paperClass: 'paper-layer-3',
+        tagTitle: 'Envoltorio #3 • Papel Kraft Artesanal',
+        question: '¿Cómo se llama tu gato feo?',
+        placeholder: 'Escribe el nombre del michi...',
+        hint: 'Pista: Empieza con "Ch..." y suena como un snack famoso de gatos.',
+        validate: (raw) => {
+          const clean = normalizeText(raw);
+          return clean === 'churu' || clean === 'el churu';
+        }
+      },
+      {
+        layerNumber: 4,
+        paperClass: 'paper-layer-4',
+        tagTitle: 'Envoltorio #4 • Encaje Dorado',
+        question: '¿Desde qué fecha somos novios?',
+        placeholder: 'Ej: DD/MM/AAAA',
+        hint: 'Pista: Fue un 7 de noviembre de 2025.',
+        validate: (raw) => validateFlexibleDate(raw, 7, 11, 2025)
+      },
+      {
+        layerNumber: 5,
+        paperClass: 'paper-layer-5',
+        tagTitle: 'Envoltorio #5 • Papel Perlado',
+        question: '¿Cuál es la fecha de nacimiento de tu novio?',
+        placeholder: 'Ej: DD/MM/AAAA',
+        hint: 'Pista: Es el 23 de agosto del año 2001.',
+        validate: (raw) => validateFlexibleDate(raw, 23, 8, 2001)
+      },
+      {
+        layerNumber: 6,
+        paperClass: 'paper-layer-6',
+        tagTitle: 'Envoltorio #6 • Última Capa Real',
+        question: 'Su novio es el: ...',
+        placeholder: 'Completa la frase como quieras ❤️',
+        hint: 'Pista: ¡Cualquier cosa linda que escribas será correcta!',
+        anyNonEmpty: true,
+        validate: (raw) => raw.trim().length > 0
+      }
+    ];
+
+    // Mensajes cariñosos variados cuando falla
+    const ERROR_MESSAGES = [
+      '¡Casi! Ese papelito sigue bien pegado, intenta de nuevo mi amor 💕',
+      'Mmm, parece que esa no es la clave de esta capa. ¡Tú puedes! ✨',
+      '¡Ups! El moño no se soltó todavía, prueba otra vez 😘',
+      'Cerquita, pero el envoltorio resiste. ¡Inténtalo de nuevo! 🎀'
+    ];
+
+    // =========================================================================
+    // UTILIDADES DE VALIDACIÓN INTELIGENTE
+    // =========================================================================
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '') // quitar tildes/acentos
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function validateFlexibleDate(input, expectedDay, expectedMonth, expectedYear) {
+      const clean = normalizeText(input);
+      if (!clean) return false;
+
+      const monthsMap = {
+        enero: 1, ene: 1,
+        febrero: 2, feb: 2,
+        marzo: 3, mar: 3,
+        abril: 4, abr: 4,
+        mayo: 5, may: 5,
+        junio: 6, jun: 6,
+        julio: 7, jul: 7,
+        agosto: 8, ago: 8,
+        septiembre: 9, setiembre: 9, sep: 9, set: 9,
+        octubre: 10, oct: 10,
+        noviembre: 11, nov: 11,
+        diciembre: 12, dic: 12
+      };
+
+      // 1. Intentar formato escrito en texto: "6 de julio de 2004" o "6 julio 2004"
+      const textTokens = clean.split(' ').filter(t => t !== 'de' && t !== 'del');
+      if (textTokens.length === 3) {
+        const d = parseInt(textTokens[0], 10);
+        const m = monthsMap[textTokens[1]] || parseInt(textTokens[1], 10);
+        let y = parseInt(textTokens[2], 10);
+        if (y < 100) y += 2000;
+        if (d === expectedDay && m === expectedMonth && y === expectedYear) {
+          return true;
+        }
+      }
+
+      // 2. Extraer números separados por /, -, ., o espacios (ej: 06/07/2004, 6-7-04, 6 7 2004)
+      const numMatch = input.trim().match(/^(\d{1,2})\s*[\/\-\.\s]\s*(\d{1,2})\s*[\/\-\.\s]\s*(\d{2,4})$/);
+      if (numMatch) {
+        const d = parseInt(numMatch[1], 10);
+        const m = parseInt(numMatch[2], 10);
+        let y = parseInt(numMatch[3], 10);
+        if (y < 100) y += 2000;
+        return d === expectedDay && m === expectedMonth && y === expectedYear;
+      }
+
+      // 3. Formato compacto de 8 dígitos DDMMAAAA (ej: 06072004)
+      if (/^\d{8}$/.test(input.trim())) {
+        const d = parseInt(input.trim().slice(0, 2), 10);
+        const m = parseInt(input.trim().slice(2, 4), 10);
+        const y = parseInt(input.trim().slice(4, 8), 10);
+        return d === expectedDay && m === expectedMonth && y === expectedYear;
+      }
+
+      return false;
+    }
+
+    // =========================================================================
+    // SINTETIZADOR DE SONIDO SUAVE (WEB AUDIO API - SIN ARCHIVOS EXTERNOS)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // Sonido de papel rasgándose + campanilla mágica al romper capa
+    function playUnwrapSound(isFinal = false) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        // 1. Ruido blanco filtrado simulando papel rasgándose
+        const bufferSize = ctx.sampleRate * 0.35;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.14));
+        }
+
+        const whiteNoise = ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400, ctx.currentTime);
+        filter.Q.setValueAtTime(1.2, ctx.currentTime);
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.25, ctx.currentTime);
+        noiseGain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.34);
+
+        whiteNoise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        whiteNoise.start();
+
+        // 2. Acorde brillante (chime)
+        const notes = isFinal ? [523.25, 659.25, 783.99, 1046.50, 1318.51] : [587.33, 880];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.06);
+
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.06);
+          gain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + idx * 0.06 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.06 + (isFinal ? 0.9 : 0.45));
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.06);
+          osc.stop(ctx.currentTime + idx * 0.06 + (isFinal ? 0.95 : 0.5));
+        });
+      } catch (e) {
+        // Ignorar errores de audio en navegadores restrictivos
+      }
+    }
+
+    // Sonido suave de error
+    function playErrorSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(175, ctx.currentTime + 0.22);
+
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.24);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // SISTEMA DE CONFETI Y CORAZONES EN CANVAS
+    // =========================================================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx2d = canvas.getContext('2d');
+    let particles = [];
+    let animationFrameId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnConfetti(count = 45, isGrandFinale = false) {
+      const colors = ['#D4AF37', '#8E2443', '#D88C9A', '#F3E5AB', '#FFFFFF', '#E06D82'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = isGrandFinale ? (4 + Math.random() * 9) : (3 + Math.random() * 6);
+        particles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+          y: canvas.height / 2 - 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (isGrandFinale ? 4 : 2),
+          size: 6 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10,
+          isHeart: isGrandFinale ? Math.random() > 0.45 : Math.random() > 0.75,
+          alpha: 1,
+          decay: isGrandFinale ? (0.006 + Math.random() * 0.006) : (0.014 + Math.random() * 0.01)
+        });
+      }
+      if (!animationFrameId) {
+        updateParticles();
+      }
+    }
+
+    function drawHeart(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function updateParticles() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.18; // gravedad suave
+        p.vx *= 0.99;
+        p.rotation += p.rotSpeed;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        if (p.isHeart) {
+          drawHeart(ctx2d, p.x, p.y, p.size * 1.4, p.color, p.alpha);
+        } else {
+          ctx2d.save();
+          ctx2d.translate(p.x, p.y);
+          ctx2d.rotate((p.rotation * Math.PI) / 180);
+          ctx2d.globalAlpha = p.alpha;
+          ctx2d.fillStyle = p.color;
+          ctx2d.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx2d.restore();
+        }
+      }
+
+      if (particles.length > 0) {
+        animationFrameId = requestAnimationFrame(updateParticles);
+      } else {
+        animationFrameId = null;
+      }
+    }
+
+    // =========================================================================
+    // CONTROL DE ESTADO E INTERFAZ DE USUARIO
+    // =========================================================================
+    let currentLayerIndex = 0;
+    let attemptsOnCurrentLayer = 0;
+    let isAnimatingTransition = false;
+
+    const giftBox = document.getElementById('gift-box');
+    const giftStage = document.getElementById('gift-stage');
+    const progressContainer = document.getElementById('progress-container');
+    const finalRevealCard = document.getElementById('final-reveal-card');
+    const subtitleText = document.getElementById('subtitle-text');
+
+    const currentPaperBg = document.getElementById('current-paper-bg');
+    const tearAnimationLayer = document.getElementById('tear-animation-layer');
+    const tearHalfLeft = document.getElementById('tear-half-left');
+    const tearHalfRight = document.getElementById('tear-half-right');
+
+    const layerBadge = document.getElementById('layer-badge');
+    const layersLeftText = document.getElementById('layers-left-text');
+    const tagLayerName = document.getElementById('tag-layer-name');
+    const questionText = document.getElementById('question-text');
+    const answerForm = document.getElementById('answer-form');
+    const answerInput = document.getElementById('answer-input');
+    const feedbackBox = document.getElementById('feedback-box');
+    const unwrapBtn = document.getElementById('unwrap-btn');
+
+    function renderLayer(index) {
+      const layer = LAYERS[index];
+      attemptsOnCurrentLayer = 0;
+
+      // Actualizar textura de papel de regalo
+      currentPaperBg.className = `${layer.paperClass} transition-colors duration-500 p-5 sm:p-7 pt-10 sm:pt-11 relative`;
+
+      // Actualizar indicadores
+      layerBadge.textContent = `Capa ${layer.layerNumber} de ${LAYERS.length}`;
+      const remaining = LAYERS.length - index;
+      layersLeftText.textContent = remaining === 1
+        ? '¡Último envoltorio!'
+        : `${remaining} envoltorios restantes`;
+
+      tagLayerName.textContent = layer.tagTitle;
+      questionText.textContent = layer.question;
+      answerInput.placeholder = layer.placeholder;
+      answerInput.value = '';
+      hideFeedback();
+
+      // Actualizar barra de pasos
+      for (let i = 0; i < LAYERS.length; i++) {
+        const dot = document.getElementById(`step-dot-${i}`);
+        if (i < index) {
+          dot.className = 'h-2 rounded-full bg-gold transition-all duration-500';
+        } else if (i === index) {
+          dot.className = 'h-2 rounded-full bg-bordeaux transition-all duration-500 scale-y-110';
+        } else {
+          dot.className = 'h-2 rounded-full bg-stone-300/80 transition-all duration-500';
+        }
+      }
+
+      if (index === LAYERS.length - 1) {
+        unwrapBtn.querySelector('span').textContent = '¡Abrir el regalo final!';
+      } else {
+        unwrapBtn.querySelector('span').textContent = 'Romper esta capa';
+      }
+
+      setTimeout(() => answerInput.focus(), 100);
+    }
+
+    function showFeedback(message, type = 'error') {
+      feedbackBox.classList.remove(
+        'hidden',
+        'bg-rose-50', 'text-bordeaux', 'border-rose-200',
+        'bg-amber-50', 'text-amber-900', 'border-amber-200',
+        'bg-emerald-50', 'text-emerald-800', 'border-emerald-200',
+        'border'
+      );
+
+      if (type === 'error') {
+        feedbackBox.classList.add('bg-rose-50', 'text-bordeaux', 'border', 'border-rose-200');
+      } else if (type === 'hint') {
+        feedbackBox.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+      } else if (type === 'success') {
+        feedbackBox.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+      }
+
+      feedbackBox.textContent = message;
+    }
+
+    function hideFeedback() {
+      feedbackBox.classList.add('hidden');
+      feedbackBox.textContent = '';
+    }
+
+    function triggerTearEffect(oldPaperClass, callback) {
+      // Configurar las dos mitades del papel anterior para que se rasguen hacia los lados
+      tearHalfLeft.className = `w-1/2 h-full ${oldPaperClass} border-r-2 border-dashed border-white/80 shadow-xl tear-left`;
+      tearHalfRight.className = `w-1/2 h-full ${oldPaperClass} border-l-2 border-dashed border-white/80 shadow-xl tear-right`;
+      tearAnimationLayer.classList.remove('hidden');
+
+      setTimeout(() => {
+        tearAnimationLayer.classList.add('hidden');
+        tearHalfLeft.classList.remove('tear-left');
+        tearHalfRight.classList.remove('tear-right');
+        if (callback) callback();
+      }, 680);
+    }
+
+    answerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (isAnimatingTransition) return;
+
+      const currentLayer = LAYERS[currentLayerIndex];
+      const userAnswer = answerInput.value;
+
+      if (currentLayer.validate(userAnswer)) {
+        // ¡Respuesta correcta!
+        isAnimatingTransition = true;
+        const isFinalLayer = currentLayerIndex === LAYERS.length - 1;
+
+        if (currentLayer.anyNonEmpty) {
+          showFeedback('¡Exacto! ¡Todo eso y muchísimo más! ❤️', 'success');
+        } else {
+          showFeedback('¡Correcto! Rompiendo el papel de regalo... ✨', 'success');
+        }
+
+        playUnwrapSound(isFinalLayer);
+        spawnConfetti(isFinalLayer ? 120 : 42, isFinalLayer);
+
+        const oldPaper = currentLayer.paperClass;
+
+        setTimeout(() => {
+          if (!isFinalLayer) {
+            currentLayerIndex++;
+            renderLayer(currentLayerIndex);
+            triggerTearEffect(oldPaper, () => {
+              isAnimatingTransition = false;
+            });
+          } else {
+            // Revelación final del regalo
+            giftStage.classList.add('hidden');
+            progressContainer.classList.add('hidden');
+            subtitleText.textContent = '¡Lo lograste! Ya puedes ver tu sorpresa.';
+            finalRevealCard.classList.remove('hidden');
+            // Segunda oleada de corazones y confeti
+            setTimeout(() => spawnConfetti(90, true), 350);
+            isAnimatingTransition = false;
+          }
+        }, 420);
+
+      } else {
+        // Respuesta incorrecta
+        attemptsOnCurrentLayer++;
+        playErrorSound();
+
+        // Vibración de la caja
+        giftBox.classList.remove('animate-shake');
+        void giftBox.offsetWidth; // forzar reflow para reiniciar animación
+        giftBox.classList.add('animate-shake');
+
+        if (attemptsOnCurrentLayer >= 2) {
+          showFeedback(`💡 ${currentLayer.hint}`, 'hint');
+        } else {
+          const randomMsg = ERROR_MESSAGES[Math.floor(Math.random() * ERROR_MESSAGES.length)];
+          showFeedback(randomMsg, 'error');
+        }
+        answerInput.focus();
+        answerInput.select();
+      }
+    });
+
+    // Control de botón de sonido
+    const soundToggleBtn = document.getElementById('sound-toggle');
+    const iconSoundOn = document.getElementById('icon-sound-on');
+    const iconSoundOff = document.getElementById('icon-sound-off');
+
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      iconSoundOn.classList.toggle('hidden', !soundEnabled);
+      iconSoundOff.classList.toggle('hidden', soundEnabled);
+    });
+
+    // Copiar enlace al portapapeles (usando document.execCommand('copy') para compatibilidad universal)
+    const copyLinkBtn = document.getElementById('copy-link-btn');
+    const copyLinkInput = document.getElementById('copy-link-input');
+    const copyStatus = document.getElementById('copy-status');
+
+    copyLinkBtn.addEventListener('click', () => {
+      copyLinkInput.focus();
+      copyLinkInput.select();
+      copyLinkInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        copyStatus.classList.remove('hidden');
+        copyLinkBtn.textContent = '¡Copiado!';
+        setTimeout(() => {
+          copyStatus.classList.add('hidden');
+          copyLinkBtn.textContent = 'Copiar';
+        }, 2500);
+      } catch (err) {
+        copyStatus.textContent = 'Selecciona y copia el enlace de arriba.';
+        copyStatus.classList.remove('hidden');
+      }
+    });
+
+    // Reiniciar experiencia ("Volver a envolver")
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      currentLayerIndex = 0;
+      finalRevealCard.classList.add('hidden');
+      progressContainer.classList.remove('hidden');
+      giftStage.classList.remove('hidden');
+      subtitleText.textContent = 'Este regalo está envuelto en 6 capas mágicas. Responde cada pregunta para ir rompiendo el papel...';
+      renderLayer(0);
+    });
+
+    // Inicializar primera capa al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLayer(0);
+    });
+  </script>
+</body>
+</html>
